@@ -1,0 +1,156 @@
+[gd_scene load_steps=20 format=3 uid="uid://ciixkt0joll61"]
+
+[ext_resource type="Texture2D" uid="uid://dcjerrb3eh210" path="res://player/JumpPack_CharacterSpriteSheet.png" id="1_gdb7i"]
+[ext_resource type="Script" path="res://menu/control.gd" id="1_ju7id"]
+[ext_resource type="FontFile" uid="uid://dhx5eggp8a1mx" path="res://musics/Daydream DEMO.otf" id="2_t55of"]
+[ext_resource type="Texture2D" uid="uid://bmukjdyv273uk" path="res://world/Default/Tilemap/Farmer Story Asset and Backgrounds v2/Farmer Story Backgrounds/Forest/1 layer Forest.png" id="2_wp4hi"]
+[ext_resource type="Texture2D" uid="uid://dcqbhk2n3ay" path="res://world/Default/Tilemap/Farmer Story Asset and Backgrounds v2/Farmer Story Backgrounds/Field/5 Layer Field.png" id="3_ivdsg"]
+[ext_resource type="AudioStream" uid="uid://1m4n3puek602" path="res://musics/arcade-beat-323176.mp3" id="6_eiva5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ih1b8"]
+atlas = ExtResource("2_wp4hi")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s6bmu"]
+atlas = ExtResource("3_ivdsg")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1yuaf"]
+atlas = ExtResource("1_gdb7i")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d1x3i"]
+atlas = ExtResource("1_gdb7i")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3tfad"]
+atlas = ExtResource("1_gdb7i")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gbvdy"]
+atlas = ExtResource("1_gdb7i")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_saeys"]
+atlas = ExtResource("1_gdb7i")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_utgli"]
+atlas = ExtResource("1_gdb7i")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6t38u"]
+atlas = ExtResource("1_gdb7i")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7ipuk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1yuaf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d1x3i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3tfad")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gbvdy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_saeys")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_utgli")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6t38u")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a1bqh"]
+bg_color = Color(0.877574, 0, 0, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a86ps"]
+bg_color = Color(1, 0.866238, 0.843542, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4gbq1"]
+bg_color = Color(1, 0.343268, 0.276901, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_blend = true
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ju7id")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_ih1b8")
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_s6bmu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(160, 160)
+scale = Vector2(8.5, 8.5)
+sprite_frames = SubResource("SpriteFrames_7ipuk")
+autoplay = "default"
+frame_progress = 0.624012
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -116.5
+offset_top = -54.0
+offset_right = 116.5
+offset_bottom = 54.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_t55of")
+theme_override_font_sizes/font_size = 54
+theme_override_styles/hover = SubResource("StyleBoxFlat_a1bqh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_a86ps")
+theme_override_styles/normal = SubResource("StyleBoxFlat_4gbq1")
+text = "Play"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_eiva5")
+volume_db = 2.667
+autoplay = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

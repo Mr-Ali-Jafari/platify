@@ -1,0 +1,195 @@
+[gd_scene load_steps=20 format=3 uid="uid://cyinyi2xat8ix"]
+
+[ext_resource type="FontFile" uid="uid://dhx5eggp8a1mx" path="res://musics/Daydream DEMO.otf" id="1_biy3q"]
+[ext_resource type="Script" path="res://menu/levels.gd" id="1_l3omi"]
+[ext_resource type="Texture2D" uid="uid://cek8rd7pyawwc" path="res://world/Default/Tilemap/Farmer Story Asset and Backgrounds v2/Farmer Story Backgrounds/Curse forest/1 layer Curse forest.png" id="2_0e2ar"]
+[ext_resource type="Texture2D" uid="uid://dcjerrb3eh210" path="res://player/JumpPack_CharacterSpriteSheet.png" id="2_yq6l7"]
+[ext_resource type="Texture2D" uid="uid://c7swwu02hte8v" path="res://world/Default/Tilemap/Farmer Story Asset and Backgrounds v2/Farmer Story Backgrounds/Curse forest/4 layer Curse forest.png" id="3_3rgj0"]
+[ext_resource type="AudioStream" uid="uid://pbmhjf1vc4t4" path="res://musics/menu.mp3" id="4_oq0bc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8dx1"]
+atlas = ExtResource("2_0e2ar")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_voeif"]
+atlas = ExtResource("3_3rgj0")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nhdh"]
+bg_color = Color(0.877574, 0, 0, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rax5q"]
+bg_color = Color(1, 0.866238, 0.843542, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uph80"]
+bg_color = Color(1, 0.343268, 0.276901, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_blend = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xucci"]
+atlas = ExtResource("2_yq6l7")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8pl4o"]
+atlas = ExtResource("2_yq6l7")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cn5i8"]
+atlas = ExtResource("2_yq6l7")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pgg3m"]
+atlas = ExtResource("2_yq6l7")
+region = Rect2(96, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_adhao"]
+atlas = ExtResource("2_yq6l7")
+region = Rect2(0, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hw2bn"]
+atlas = ExtResource("2_yq6l7")
+region = Rect2(32, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0boh"]
+atlas = ExtResource("2_yq6l7")
+region = Rect2(64, 128, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a7jss"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xucci")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8pl4o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cn5i8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pgg3m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_adhao")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hw2bn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i0boh")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l3omi")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_a8dx1")
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_voeif")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -134.0
+offset_top = 56.0
+offset_right = 134.0
+offset_bottom = 164.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_biy3q")
+theme_override_font_sizes/font_size = 54
+theme_override_styles/hover = SubResource("StyleBoxFlat_8nhdh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rax5q")
+theme_override_styles/normal = SubResource("StyleBoxFlat_uph80")
+text = "Lvel 1"
+
+[node name="Button2" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -134.0
+offset_top = -110.0
+offset_right = 134.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_biy3q")
+theme_override_font_sizes/font_size = 54
+theme_override_styles/hover = SubResource("StyleBoxFlat_8nhdh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rax5q")
+theme_override_styles/normal = SubResource("StyleBoxFlat_uph80")
+text = "Lvel 2"
+
+[node name="Button3" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -141.5
+offset_top = -252.0
+offset_right = 141.5
+offset_bottom = -144.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_biy3q")
+theme_override_font_sizes/font_size = 54
+theme_override_styles/hover = SubResource("StyleBoxFlat_8nhdh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rax5q")
+theme_override_styles/normal = SubResource("StyleBoxFlat_uph80")
+text = "Lvel 3
+"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="."]
+position = Vector2(109.312, 532.438)
+scale = Vector2(6.66797, 6.66797)
+sprite_frames = SubResource("SpriteFrames_a7jss")
+autoplay = "default"
+frame_progress = 0.887159
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_oq0bc")
+volume_db = 5.0
+autoplay = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

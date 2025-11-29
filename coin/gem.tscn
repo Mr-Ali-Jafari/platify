@@ -1,0 +1,57 @@
+[gd_scene load_steps=10 format=3 uid="uid://cf711stfnlpkr"]
+
+[ext_resource type="Script" path="res://coin/area_2d.gd" id="1_j6yyr"]
+[ext_resource type="Texture2D" uid="uid://u8yjok1olx05" path="res://coin/spr_coin_strip4.png" id="2_ir46b"]
+[ext_resource type="AudioStream" uid="uid://b5wobd80a2ou5" path="res://coin/sound effect/coin.wav" id="3_6c16e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kc3al"]
+atlas = ExtResource("2_ir46b")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ahcq"]
+atlas = ExtResource("2_ir46b")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipura"]
+atlas = ExtResource("2_ir46b")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_33h70"]
+atlas = ExtResource("2_ir46b")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0g83r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kc3al")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ahcq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ipura")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_33h70")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d5ggr"]
+
+[node name="coin" type="Area2D"]
+script = ExtResource("1_j6yyr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_0g83r")
+autoplay = "default"
+frame_progress = 0.787155
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_d5ggr")
+
+[node name="CollectSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_6c16e")
